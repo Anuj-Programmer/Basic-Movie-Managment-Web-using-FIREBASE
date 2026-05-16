@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie Reviews</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #ffffff;
+        margin: 0;
+        padding: 2rem;
+        color: #000000;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: auto;
+        background: #ffffff;
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        border: 1px solid #000000;
+      }
+      td input {
+        background-color: white;
+        color: black;
+        padding: 0.5rem;
+        border-radius: 8px;
+        box-shadow: 0 8px 24px rgba(255, 255, 255, 0.1);
+        border: 1px solid black;
+      }
+
+      h1 {
+        text-align: center;
+        color: #000000;
+        font-size: 2.5rem;
+        margin: 0;
+      }
+
+      .form-section {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .form-section input,
+      .form-section select {
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        border: 1px solid #000000;
+        border-radius: 8px;
+        flex: 1;
+        min-width: 150px;
+        background: #ffffff;
+        color: #000000;
+      }
+
+      #addButton {
+        background: #000000;
+        color: #ffffff;
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      #addButton:hover {
+        background: #333333;
+      }
+
+      .sort-section {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .sort-section label {
+        font-weight: bold;
+        color: #000000;
+      }
+
+      .sort-section select {
+        padding: 0.75rem 1rem;
+        border: 1px solid #000000;
+        border-radius: 8px;
+        max-width: 200px;
+        font-size: 1rem;
+        background: #ffffff;
+        color: #000000;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+        border: 1px solid #000000;
+      }
+
+      table th,
+      table td {
+        padding: 1rem;
+        border: 1px solid #000000;
+        text-align: center;
+        color: #000000;
+      }
+
+      table th {
+        background: #000000;
+        color: #ffffff;
+      }
+
+      table tbody tr:nth-child(odd) {
+        background: #f5f5f5;
+      }
+
+      table tbody tr:nth-child(even) {
+        background: #ffffff;
+      }
+
+      table tbody tr:hover {
+        background: #e0e0e0;
+      }
+
+      .action-buttons button {
+        padding: 0.5rem 1rem;
+        border: 1px solid #000000;
+        border-radius: 6px;
+        cursor: pointer;
+        margin: 0 0.25rem;
+        font-size: 0.9rem;
+        background: #ffffff;
+        color: #000000;
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+
+      .edit-btn {
+        background: #000000;
+        color: #ffffff;
+        padding: 0.5rem 1rem;
+        border-radius: 10px;
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+
+      .edit-btn:hover {
+        background: #333333;
+      }
+
+      .delete-btn {
+        background: #ffffff;
+        color: #000000;
+        padding: 0.5rem 1rem;
+        border-radius: 10px;
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+
+      .delete-btn:hover {
+        background: #e0e0e0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Movie Reviews</h1>
+
+      <div class="form-section">
+        <input type="text" id="movieName" placeholder="Movie Name" />
+        <input type="text" id="director" placeholder="Director" />
+        <input type="date" id="releaseDate" />
+        <select id="movieRating">
+          <option value="">Rating</option>
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+        <button id="addButton">Add Movie</button>
+      </div>
+
+      <div class="sort-section">
+        <label for="sortBy">Sort by:</label>
+        <select id="sortBy">
+          <option value="movie_name">Movie Name</option>
+          <option value="movie_rating">Rating</option>
+          <option value="movie_director">Director</option>
+          <option value="movie_releaseDate">Release Date</option>
+        </select>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Movie Name</th>
+              <th>Rating</th>
+              <th>Director</th>
+              <th>Release Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="reviewList">
+            <!-- Movie Reviews will appear here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
+
+

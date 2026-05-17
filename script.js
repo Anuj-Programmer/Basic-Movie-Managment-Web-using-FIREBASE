@@ -13,7 +13,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.18.0/firebas
 
     // Firebase configuration
     const firebaseConfig = {
-      apiKey: "AIzaSyAGJV27j_eIcXHPhDaB5U55PAP2C956f14",
+      apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
       authDomain: "cs022-2408570.firebaseapp.com",
       projectId: "cs022-2408570",
       storageBucket: "cs022-2408570.appspot.com",
